@@ -50,6 +50,15 @@ io.on("connection", (socket) => {
         }
     });
 
+    //GameOver
+    socket.on("player_won", (data) => {
+        const room = Array.from(socket.rooms).find(r => r !== socket.id);
+    
+        if (room) {
+            socket.to(room).emit("player_won", data);
+        }
+    });
+
     // DISCONNECT
     socket.on("disconnect", () => {
         console.log("Player disconnected:", socket.id);
